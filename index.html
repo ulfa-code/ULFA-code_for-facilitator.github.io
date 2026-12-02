@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ULFA Calibration ファシリテーター用(試作)</title>
+<title>ULFA Calibration ファシリテーターポータル(試作)</title>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f6f7f9;--card:#fff;--ink:#1d2733;--sub:#5b6773;--line:#d9dee4;--accent:#1f4e79;--soft:#e6eef5;--warn:#fff4e5;--warnink:#8a4b00}
@@ -12,89 +12,173 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.75;font-size:16px}
-main{max-width:640px;margin:0 auto;padding:16px}
-h1{font-size:1.25rem;margin:8px 0}
-h2{font-size:1rem;margin:0 0 6px;color:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
-.note{background:var(--warn);color:var(--warnink);border-radius:10px;padding:10px 14px;font-size:.88rem}
-.sub{color:var(--sub);font-size:.9rem}
-strong{font-weight:800}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:10px 14px}
-summary{cursor:pointer;font-weight:700}
-summary .t{color:var(--accent);font-weight:800;margin-right:6px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:8px 0}h2{font-size:1.02rem;margin:0 0 6px;color:var(--accent)}h3{font-size:.95rem;margin:10px 0 2px}
+.hero{padding:20px 18px;background:linear-gradient(135deg,var(--soft),var(--card));border:1px solid var(--line);border-radius:16px;margin:8px 0 12px}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;color:var(--sub);font-size:.75rem;font-weight:800}
+.hero h1{font-size:1.6rem;margin:4px 0}
+.card,details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
+details{padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+.note{background:var(--warn);color:var(--warnink);border-radius:10px;padding:10px 14px;font-size:.88rem;margin:10px 0}
+.sub{color:var(--sub);font-size:.9rem}strong{font-weight:800}
 ul{margin:4px 0 8px;padding-left:1.2em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tabs a{text-decoration:none;color:var(--accent);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:.88rem}
+.tabs a.on{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:800}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.menu-card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.menu-card strong{display:block;color:var(--accent)}.menu-card span{font-size:.84rem;color:var(--sub)}
+@media(max-width:480px){.menu-grid{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer;border:1px solid var(--accent);background:var(--soft);color:var(--accent);border-radius:10px;padding:8px 12px;margin:4px 6px 0 0}
+button.on{background:var(--accent);color:var(--bg);font-weight:800}
 .say{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0}
-button{font:inherit;border:1px solid var(--accent);background:var(--soft);color:var(--accent);border-radius:10px;padding:8px 12px;margin-top:4px}
-.timer{font-variant-numeric:tabular-nums;font-weight:800;margin-left:8px}
-textarea{width:100%;min-height:110px;font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card);color:var(--ink)}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;margin-left:6px}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
-td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}
-td:first-child{white-space:nowrap;color:var(--accent);font-weight:700;padding-right:10px}
+td,th{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top;text-align:left}
+td:first-child{color:var(--accent);font-weight:700;padding-right:10px}
+.tag{display:inline-block;font-size:.75rem;border-radius:6px;padding:0 7px;background:var(--soft);color:var(--accent);font-weight:800}
+.flip .back{display:none;border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.flip.open .back{display:block}
+label{display:block;font-weight:700;color:var(--sub);margin-top:10px;font-size:.9rem}
+input,select,textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card);color:var(--ink)}
+textarea{min-height:76px}
+.rec{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<main>
-<h1>ファシリテーター用ガイド</h1>
-<p class="sub">ULFA Calibration の進め方(試作)。参加者のスマホには出しません。</p>
-<div class="note">試作の設計です。想定は<strong>4〜6人・約80分</strong>(仮)。1回やってみて、詰まったところを下のメモに残し、直していきます。</div>
-
-<div class="card"><h2>準備するもの</h2>
-<ul><li>各自のスマホ(役のQRを読む)</li><li>役カード・通訳カード</li><li>付箋とペン(言動メモ用)</li><li>タイマーと時計</li></ul></div>
-
-<h2 style="margin-top:16px">進行の9段階</h2>
-<div id="steps"></div>
-
-<div class="card"><h2>困ったときの声かけ</h2>
-<table>
-<tr><td>沈黙が続く</td><td>「今、この人は何を感じているでしょう?」と、役の設定に戻す。</td></tr>
-<tr><td>話が長い</td><td>タイマーで区切る。「ありがとうございます。次の方へ」。</td></tr>
-<tr><td>役が崩れた</td><td>静かに聞く。「それは役の考えですか、あなたの考えですか」。</td></tr>
-<tr><td>対立が強い</td><td>一度止める。「今、お二人は何を守ろうとしていますか」。</td></tr>
-<tr><td>降りたい人</td><td>「いつでも降りて大丈夫です。降りたら、今の気持ちを一言どうぞ」。</td></tr>
-</table></div>
-
-<div class="card"><h2>言動メモのルール</h2>
-<p>話し合い中、他の人の言動を、付箋に<strong>事実だけ</strong>書きます。解釈は書きません。</p>
-<table><tr><td>書く</td><td>「提案を3回出した」「黙った」</td></tr><tr><td>書かない</td><td>「聞く気がない」「勝手だ」</td></tr></table>
-<p class="sub">通訳カードをめくるとき、この付箋を出して、受け取られ方と本当の意図を翻訳します。</p></div>
-
-<div class="card"><h2>試作のメモ(この端末に保存)</h2>
-<p class="sub">詰まったところ、時間が足りなかった段階、参加者の反応を書いておきます。</p>
-<textarea id="memo" placeholder="例:④で役の設定を読み上げるだけになった"></textarea></div>
-</main>
+<main id="app"></main>
 <script>
+/* ===== 更新しやすいデータ(ここを書き換えて更新) ===== */
+var PAGES=[["top","トップ","ゲームの概要・開発状況・予定"],["flow","ゲームの進行","仮の9段階・時間・テーマ選択"],["guide","ファシリテーターガイド","背景・キャラクター・声かけ・留意点"],["cards","カード・ツール一覧","現在あるもの・制作中・検討中"],["records","実施記録・改善メモ","実施ごとの記録と改善点"]];
+var SITE={
+ overview:["勝ち負けのない、ワークショップ型のゲームです。","参加者は架空の人物の「役」を演じ、同じ出来事でも人によって「ものさし」が違うことを体験します。","役を降りて本音を振り返り、通訳カードで、見えた言動を本人の意図に翻訳します。最後に、小さな一歩を1つ決めます。"],
+ purpose:["仮説(進行案・役の設定・通訳カード)を、実際に試して確かめる","詰まる場面と、時間が足りない段階を見つける","現場の声で、役やカードを都度直す"],
+ status:[["進行案(9段階)","仮","時間・手順は未検証"],["役カード","試作中","8役のうち2役の設定、イメージ画像、QRページ"],["通訳カード","試作中","2役×2例の計4例"],["お題","試作中","秋祭り1件。ほかは検討中"],["実施","未実施","日程未定"]],
+ events:[["12/2","共有用PDFを作成"],["12/3","プレゼン研修"],["12/11","プレゼン資料の提出"],["12/19","最終審査会"],["未定","初回の試作テスト(実施日・人数は未定)"]],
+ open:["推測・答え合わせの段階を、9段階のどこに置くか","本音を開くタイミング(全員同時か、本人が選ぶか)","対話データの運用方法","実在の問題を反映するか、フィクションか","お題の追加(商店街・空き家・地域交通など)"]
+};
+var COMMON_REVIEW=["演じていて、言いやすかったことと言いづらかったことは?","意外だった気持ちは?","実際の自分は、この人とどこが近く、どこが遠い?"];
+var THEMES=[
+{id:"autumn",name:"秋祭りの運営方法",status:"試作中",lead:"担い手が減るなかで、受け継いできた祭りをどう運営するかを考えます。",
+ situation:"今年の秋祭りに向けた準備を進めています。これまで準備を担ってきた人たちの負担が大きくなり、担い手も減っています。これまでの手順を大切にしたい思いと、新しい方法を試したい思いが交差するなかで、今年の運営方法を話し合います。",
+ read:"今年の秋祭りの運営方法について話し合います。これまで大切にしてきたことと、現在の担い手や準備の負担を踏まえ、どのような運営ができるかを考えてください。",
+ note:"具体的な開催時期・人数・予算などの条件は、今後の試行で調整します。確定設定として扱いません。",
+ chars:[
+ {type:"伝統的守護者",intro:"地域で生まれ育ち、農業と自治会の役員を続けている人物",story:["30年間、秋祭りの準備を担ってきた。","若い頃は先輩に叱られながら準備を覚えた。","毎年同じ顔ぶれ・同じ手順を繰り返し、祭りを途切れさせずに続けてきた。"],value:["手順や役割が決まっていること。","「この人に聞けば分かる」という安心。","亡くなった人たちから受け継いだものを、そのまま次へ渡すこと。"],fear:["手順を変えて失敗したとき、「あの人の代で壊れた」と言われること。","変えたら、これまでの30年が間違いだったことになる気がすること。"],secret:"担い手が減って、実はもう限界を感じている。でも自分から「助けてくれ」と言えない。",mis:"新しい提案に黙るため「聞く気がない」「頭が固い」と受け取られる。実際は、怖れをどう言えばよいか迷っている。",help:["祭りの手順を変えたら、誰に何と言われるのが、いちばん怖い?","30年やってきて、本当はどこがきつくなっている?","受け継いだものを、次に渡したい相手は誰だろう?"]},
+ {type:"挑戦型プレイヤー",intro:"5年前に都市部から移住し、古民家で小さな店を始めた人物",story:["都会では「何も起きない日々」に息苦しさを感じ、この町に来た。","移住してすぐ、人手不足の話を何度も聞いた。","自分の経験が役に立つと思い、できる提案をしてきた。"],value:["小さくても試して、結果を見て直すこと。","この町の人になりたい、ここで役に立ちたいという思い。"],fear:["提案しても反応がなく、「結局よそ者だから」と線を引かれること。","何も変わらないまま、この町が静かになくなっていくこと。"],secret:"受け入れられたい気持ちが強く、焦って提案を重ねている自覚がある。",mis:"提案が続くと「今までのやり方を否定している」「勝手に進める」と見られる。実際は、否定ではなく役に立ちたい気持ちが先にある。",help:["ここで「よそ者」と線を引かれたと感じたのは、どんなとき?","提案の前に、誰に何を聞いておけば、受け取ってもらえただろう?","この町に、いちばん残ってほしいものは何?"]}]},
+{id:"shop",name:"商店街の活性化",status:"検討中",lead:"",situation:"",read:"",note:"",chars:[]},
+{id:"vacant",name:"空き家の活用",status:"検討中",lead:"",situation:"",read:"",note:"",chars:[]},
+{id:"bus",name:"バスが来ない時の判断",status:"検討中",lead:"",situation:"",read:"",note:"",chars:[]}];
 var STEPS=[
-{t:"導入",m:5,d:["勝ち負けなし。目的は「ものさしの違い」を知ること","台本なし。設定を読んで、自分の言葉で話す","役は架空の人物(仮説)。いつでも役を降りてよい"],s:"今日は、勝ち負けのないゲームです。目的は、同じ出来事でも、人によって「ものさし」が違うことを体験することです。役の人物は、仮説として作った架空の人です。台本はありません。設定を読んで、自分の言葉で話してください。つらくなったら、いつでも役を降りて構いません。"},
-{t:"役を読む・自己紹介",m:10,d:["QRで各自の役のページを読む","1人1分。「私は〇〇です。△△を大事にしています」の2文だけ","本音は、役を降りるまで開かない"]},
-{t:"場面を知る",m:5,d:["お題を読み上げる。状況・決めること・条件の3点セット"],s:"秋祭りまで、あと2か月です。今年は、準備を手伝う人が3人減ります。今日決めることは、今年の屋台の準備を、今まで通りにするか、一部を変えるかです。時間は15分。全員が一度は発言してください。"},
-{t:"ラウンド1:心配",m:10,d:["順番に、1人1分。「この場面で、一番心配なこと」","反応・反論はしない"],tip:"設定の読み上げになったら:「その心配は、あなたの役のどんな経験から来ていますか」"},
-{t:"ラウンド2:質問",m:10,d:["他の人の話に、質問を1つだけ","提案・意見は禁止"],tip:"詰問になったら、「教えてください」の形に言い換える"},
-{t:"ラウンド3:話し合い",m:15,d:["自由に、どうするかを話す","全員、言動メモ(事実だけ)を付箋に書く","「困ったときの問い」は1人1回まで"],tip:"沈黙・長話・役崩れ・対立は、下の声かけを使う"},
-{t:"役を降りる",m:10,d:["各自「役を降りる」を押し、本音と誤解を黙読","ペアで振り返りの問いを話す(言いやすかったこと・言いづらかったこと/意外だった気持ち/実際の自分との距離)"]},
-{t:"通訳カードをめくる",m:10,d:["言動メモを出す","受け取られ方 → めくって、本当は → 問い"],tip:"裏の言葉は仮説。本人が先に語り、カードは後に使う"},
-{t:"小さな一歩",m:5,d:["次の一手を1つだけ決める","誰が、いつ、何を"]}
-];
-var box=document.getElementById("steps"),h="",tm=null;
-STEPS.forEach(function(x,i){
- h+='<details><summary><span class="t">'+(i+1)+'</span>'+x.t+' <span class="sub">'+x.m+'分</span></summary><ul>';
- x.d.forEach(function(d){h+='<li>'+d+'</li>';});
- h+='</ul>';
- if(x.s)h+='<div class="say"><span class="sub">読み上げ</span><br>'+x.s+'</div>';
- if(x.tip)h+='<p class="sub"><strong>ヒント</strong> '+x.tip+'</p>';
- h+='<button data-i="'+i+'">タイマー開始</button><span class="timer" id="tm'+i+'"></span></details>';
-});
-box.innerHTML=h;
-function fmt(s){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r;}
-Array.prototype.forEach.call(box.querySelectorAll("button"),function(b){b.onclick=function(){
- var i=+b.dataset.i,left=STEPS[i].m*60,out=document.getElementById("tm"+i);
- if(tm)clearInterval(tm);
- Array.prototype.forEach.call(box.querySelectorAll(".timer"),function(e){e.textContent="";});
- out.textContent=fmt(left);
- tm=setInterval(function(){left--;if(left<=0){clearInterval(tm);out.textContent="時間です";}else out.textContent=fmt(left);},1000);
-};});
-var memo=document.getElementById("memo");
-try{memo.value=localStorage.getItem("ulfa-fac-memo")||"";}catch(e){}
-memo.addEventListener("input",function(){try{localStorage.setItem("ulfa-fac-memo",memo.value);}catch(e){}});
+{t:"導入",m:5,g:"安心して参加できる場にする",d:["勝ち負けなし。目的は「ものさしの違い」を知ること","台本なし。設定を読んで、自分の言葉で話す","役は架空の人物(仮説)。いつでも役を降りてよい"],s:"今日は、勝ち負けのないゲームです。目的は、同じ出来事でも、人によって「ものさし」が違うことを体験することです。役の人物は、仮説として作った架空の人です。台本はありません。設定を読んで、自分の言葉で話してください。つらくなったら、いつでも役を降りて構いません。"},
+{t:"キャラクター理解・役づくり",m:10,g:"役の立場から話せる状態にする",d:["自分の役の視点・価値基準を確認する(確認方法は設定資料を反映して決定)","役の正体は他の参加者に明かさず、その立場から発言・行動する","名前や立場を直接名乗らない"]},
+{t:"場面を知る",m:5,g:"全員が同じ状況を共有する",d:["お題を読み上げる。状況・決めること・条件の3点セット"],theme:1},
+{t:"ラウンド1:心配",m:10,g:"立場ごとの心配を、反論なしで聞く",d:["順番に、1人1分。「この場面で、一番心配なこと」","反応・反論はしない"],tip:"設定の読み上げになったら:「その心配は、あなたの役のどんな経験から来ていますか」"},
+{t:"ラウンド2:質問",m:10,g:"相手の背景を知るための質問をする",d:["他の人の話に、質問を1つだけ","提案・意見は禁止"],tip:"詰問になったら、「教えてください」の形に言い換える"},
+{t:"ラウンド3:話し合い",m:15,g:"ものさしの違いが出る場面を体験する",d:["自由に、どうするかを話す","全員、言動メモ(事実だけ)を付箋に書く","「困ったときの問い」は1人1回まで"],tip:"沈黙・長話・役崩れ・対立は、ガイドの声かけを使う"},
+{t:"役を降りる",m:10,g:"演じた体験を、自分のこととして振り返る",d:["全員が役を降りてから、「言いにくい本音」「誤解されがちなところ」を確認する","本人の言葉で振り返る(言いやすかったこと・言いづらかったこと/意外だった気持ち/実際の自分との距離)"]},
+{t:"通訳カードをめくる",m:10,g:"受け取られ方を、本人の意図に翻訳する",d:["本人が先に自分の気持ちを語る","見えた言動・周りの受け取り方を確認し、必要なカードをめくって仮説と問いを表示する"],tip:"本人が先に語り、カードは後。裏の言葉は断定ではなく仮説。問いをきっかけに話し合いへ戻る"},
+{t:"小さな一歩",m:5,g:"次の一手を1つ決め、対話を終える",d:["次の一手を1つだけ決める","誰が、いつ、何を"]}];
+var GUIDE={
+ why:["地域や組織の対立は、悪意ではなく「ものさしの違い」から起きることが多い(センチとインチのたとえ)。","役を演じて言葉にする体験で、違う立場の気持ちを考えやすくする。","勝敗や得点はつけない。目的は、相手の事情を知ったうえで対話すること。"],
+ policy:["ファシリテーターは基本的に観察し、見守る。","議論が止まったら、まず問いかけで参加者自身の言葉を引き出す。それでも進まないときだけ、自分の考えを「一つの例」として共有し、対話が動いたら見守りに戻る。","役の正体を推測する場面では、介入で正体が分かってしまわないようにする。"],
+ calls:[["沈黙が続く","「今、この人は何を感じているでしょう?」と、役の設定に戻す"],["話が長い","タイマーで区切る。「ありがとうございます。次の方へ」"],["役が崩れた","静かに聞く。「それは役の考えですか、あなたの考えですか」"],["対立が強い","一度止める。「今、お二人は何を守ろうとしていますか」"],["降りたい人","「いつでも降りて大丈夫です。降りたら、今の気持ちを一言どうぞ」"]],
+ cautions:["役の人物は架空の人物(仮説)。実在の人物として扱わない。","本音と誤解されがちなところは、全員が役を降りてから開く。","通訳カードは、本人が先に語ってから使う。裏の言葉は断定しない。","言動メモは事実だけを書き、解釈は書かない(記録の方法は未確定)。","この内容はファシリテーター専用で、参加者には見せない。"]};
+var CARDS=[
+{n:"役カード(残り6役)",s:"wip",note:"設定は作成済み。QRページ・イメージ画像を準備中"},
+{n:"通訳カード(残り6役分)",s:"wip",note:"準備中"},
+{n:"度数合わせ・モノサシ変換手札(Lens Calibration Card)",s:"plan",note:"検討中"},
+{n:"協働・接点創出手札(Co-creation Action Card)",s:"plan",note:"検討中"},
+{n:"追加のお題カード",s:"plan",note:"商店街・空き家・地域交通など"},
+{n:"準備物",s:"plan",note:"付箋・ペン・タイマー・各自のスマホ"}];
+var FLIPS=[["伝統的守護者","新しい提案を聞いて、黙る","聞く気がない・頭が固い","怖れをどう言えばいいか迷っている","今、言葉にしづらいことはありますか?"],["伝統的守護者","手順を変えることに、同意しない","頭が固い","積み上げたものを失敗させない慎重さ","変えるとき、いちばん守りたいものは何ですか?"],["挑戦型プレイヤー","提案を、何度も出す","勝手に進める","役に立ちたい気持ちが先に動く","提案する前に、誰に何を聞けたらよかったですか?"],["挑戦型プレイヤー","今のやり方に、疑問を口にする","今までを否定している","町に残ってほしいから変えたい","残したいものは何ですか?"]];
+/* ===== ここから下は仕組み ===== */
+var app=document.getElementById("app"),tm=null,DL=null;
+function ul(a){return "<ul>"+a.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>";}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+function theme(){var id=ls("ulfa-theme")||"autumn";return THEMES.filter(function(t){return t.id===id;})[0]||THEMES[0];}
+try{if(window.claude&&claude.use)claude.use("downloads").then(function(d){DL=d;}).catch(function(){});}catch(e){}
+function picker(){return '<div class="card"><h2>話し合いのテーマ</h2><p class="sub">選ぶと、進行とガイドの内容が切り替わります。</p>'+THEMES.map(function(t){return '<button class="'+(t.id===theme().id?"on":"")+'" data-th="'+t.id+'">'+esc(t.name)+(t.status==="検討中"?"(検討中)":"")+'</button>';}).join("")+'</div>';}
+function bindPicker(){Array.prototype.forEach.call(app.querySelectorAll("[data-th]"),function(b){b.onclick=function(){ls("ulfa-theme",b.dataset.th);route();};});}
+function tabs(cur){return '<nav class="tabs" aria-label="ページ">'+PAGES.map(function(p){return '<a href="#'+p[0]+'" class="'+(p[0]===cur?"on":"")+'">'+p[1]+'</a>';}).join("")+'</nav>';}
+function table(rows,head){return '<table>'+(head?'<tr>'+head.map(function(x){return '<th>'+x+'</th>';}).join("")+'</tr>':"")+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join("")+'</tr>';}).join("")+'</table>';}
+function pTop(){
+ return '<header class="hero"><div class="eyebrow">ULFA Calibration</div><h1>ファシリテーターポータル</h1><p class="sub">試作中のゲームを、実施・記録・改善するための、ファシリテーター専用ページです。参加者には見せません。</p></header><div class="note"><strong>検討版:</strong>確定した内容と、これから調整する内容を分けて載せています。</div>'+
+ '<div class="menu-grid">'+PAGES.slice(1).map(function(p){return '<a class="menu-card" href="#'+p[0]+'"><strong>'+p[1]+'</strong><span>'+p[2]+'</span></a>';}).join("")+'</div>'+
+ '<div class="card"><h2>ゲームの概要</h2>'+ul(SITE.overview)+'</div><div class="card"><h2>試作の目的</h2>'+ul(SITE.purpose)+'</div>'+
+ '<div class="card"><h2>現在の開発状況</h2>'+table(SITE.status.map(function(r){return [r[0],'<span class="tag">'+r[1]+'</span> '+r[2]];}))+'</div>'+
+ '<div class="card"><h2>直近の予定</h2>'+table(SITE.events)+'<p class="sub">12/3〜12/19は、ビジネスコンテストの予定です。</p></div>'+
+ '<div class="card"><h2>これから決めること</h2>'+ul(SITE.open)+'</div>';}
+function pFlow(){
+ var t=theme(),total=STEPS.reduce(function(a,s){return a+s.m;},0);
+ var h='<h1>ゲームの進行</h1><div class="note">仮の進行案です。時間と手順は、試行に合わせて調整します。ファシリテーター用で、参加者には見せません。</div>'+picker();
+ h+='<div class="card"><h2>選択中:'+esc(t.name)+' <span class="tag">'+t.status+'</span></h2>'+(t.situation?'<p>'+t.situation+'</p><p class="sub">'+t.note+'</p>':'<p class="sub">このテーマの場面設定は未作成です。進行の「場面を知る」は、作成後に表示されます。</p>')+'<p class="sub">全体:約'+total+'分(仮)</p></div>';
+ h+='<div class="note"><strong>要整理:</strong>役の正体を推測し、答え合わせをする段階が、9段階の中にまだありません。置く位置を決める必要があります。</div>';
+ STEPS.forEach(function(x,i){h+='<details><summary><span class="tag">'+(i+1)+'</span> '+x.t+'(仮) <span class="sub">'+x.m+'分</span></summary><p><strong>目的:</strong>'+x.g+'</p>'+ul(x.d);
+  var say=x.theme?t.read:x.s;if(x.theme&&!say)say="";
+  if(x.theme&&!say)h+='<p class="sub">このテーマの読み上げ文は未作成です。</p>';else if(say)h+='<div class="say"><span class="sub">読み上げ</span><br>'+say+'</div>';
+  if(x.tip)h+='<p class="sub"><strong>ヒント</strong> '+x.tip+'</p>';
+  h+='<button data-i="'+i+'">タイマー開始</button><span class="timer" id="tm'+i+'"></span></details>';});
+ return h;}
+function pGuide(){
+ var t=theme(),h='<h1>ファシリテーターガイド</h1><div class="note">ファシリテーター専用です。役の設定は、参加者に見せないでください。</div><div class="card"><h2>ゲームの背景・意図</h2>'+ul(GUIDE.why)+'</div><div class="card"><h2>運営方針</h2>'+ul(GUIDE.policy)+'</div>'+picker()+'<h2 style="margin-top:14px">キャラクター設定:'+esc(t.name)+'</h2>';
+ if(!t.chars.length)h+='<div class="card sub">このテーマのキャラクター設定は未作成です。</div>';
+ t.chars.forEach(function(c){h+='<details><summary><strong>'+c.type+'</strong> <span class="sub">'+c.intro+'</span></summary><h3>これまでの経緯</h3>'+ul(c.story)+'<h3>大事にしていること</h3>'+ul(c.value)+'<h3>怖れていること</h3>'+ul(c.fear)+'<h3>誤解されがちなところ</h3><p>'+c.mis+'</p><h3>言いにくい本音(役を降りた後に共有)</h3><p>'+c.secret+'</p><h3>困ったときの問い</h3><p class="sub">1回の話し合いで1回だけ。声に出して読まず、頭の中で自分に聞きます。</p>'+ul(c.help)+'<h3>振り返りの問い</h3>'+ul(COMMON_REVIEW)+'</details>';});
+ return h+'<div class="card"><h2>声かけの例(仮)</h2>'+table(GUIDE.calls)+'</div><div class="card"><h2>進行時の留意点</h2>'+ul(GUIDE.cautions)+'</div>';}
+function pCards(){
+ var L={wip:"制作中",plan:"今後検討"},h='<h1>カード・ツール一覧</h1>'+tsuyaku();
+ ["wip","plan"].forEach(function(k){h+='<div class="card"><h2>'+L[k]+'</h2>'+table(CARDS.filter(function(c){return c.s===k;}).map(function(c){return [c.n,c.note+(c.link?' <a href="'+c.link+'">参加者用QRページを開く</a>':"")];}))+'</div>';});
+ return h;}
+function tsuyakuCards(name){return FLIPS.filter(function(f){return f[0]===name;}).map(function(f){return '<div class="card"><p><span class="sub">見えた言動</span><br><strong>'+f[1]+'</strong></p><p><span class="sub">周りの受け取り方</span><br>「'+f[2]+'」</p><p><span class="sub">本人の意図についての仮説</span><br><strong>'+f[3]+'</strong></p><p class="sub">問い:'+f[4]+'</p></div>';}).join("");}
+function tsuyaku(){var names=[];FLIPS.forEach(function(f){if(names.indexOf(f[0])<0)names.push(f[0]);});
+ return '<h2>通訳カード</h2><p class="sub">言動は変わりません。周りの受け取り方が、本人の意図の仮説に置き換わります。本人が先に語り、カードは後に使います。</p><label for="tc">キャラクター</label><select id="tc">'+names.map(function(n){return '<option>'+esc(n)+'</option>';}).join("")+'</select><div id="tcards">'+tsuyakuCards(names[0])+'</div>';}
+function bindCards(){var s=document.getElementById("tc");if(!s)return;s.onchange=function(){document.getElementById("tcards").innerHTML=tsuyakuCards(s.value);};}
+var RK="ulfa-fac-records-v2";
+function getRecs(){var a=[];try{a=JSON.parse(ls(RK)||"[]");}catch(e){}if(!Array.isArray(a))a=[];var old=[];try{old=JSON.parse(ls("ulfa-fac-records-v1")||"[]");}catch(e){}
+ return a.concat((Array.isArray(old)?old:[]).map(function(r){return {date:r.date,memo:r.memo,legacy:1,createdAt:r.createdAt};}));}
+var FIELDS=[["notice","気づき"],["good","うまくいった点"],["improve","改善点"],["next","次回への課題"]];
+function recText(r){return "実施日: "+(r.date||"日付不明")+(r.theme?"\nテーマ: "+r.theme:"")+(r.count?"\n参加人数: "+r.count+"人":"")+FIELDS.map(function(f){return r[f[0]]?"\n\n【"+f[1]+"】\n"+r[f[0]]:"";}).join("")+(r.memo?"\n\n【メモ】\n"+r.memo:"");}
+function pRecords(){
+ var d=new Date(),today=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ var h='<h1>実施記録・改善メモ</h1><div class="note">記録は、この端末・このブラウザにだけ保存されます。別の端末やメンバーとは共有されません。共有したいときは、ダウンロードして渡してください。</div><div class="card"><h2>今回の記録</h2><label for="rd">実施日</label><input id="rd" type="date" value="'+today+'"><label for="rt">テーマ</label><select id="rt">'+THEMES.map(function(t){return '<option'+(t.id===theme().id?" selected":"")+'>'+esc(t.name)+'</option>';}).join("")+'</select><label for="rc">参加人数</label><input id="rc" type="number" min="0" inputmode="numeric">';
+ FIELDS.forEach(function(f){h+='<label for="r_'+f[0]+'">'+f[1]+'</label><textarea id="r_'+f[0]+'"></textarea>';});
+ h+='<label for="memo">当日メモ(自動保存)</label><textarea id="memo" placeholder="進行で迷った場面、時間配分、反応など"></textarea><button id="save">この内容を記録</button><button id="dlall">全記録をダウンロード</button><p id="st" class="sub" role="status" aria-live="polite"></p></div><div class="card"><h2>過去の実施記録</h2><div id="list"></div></div>';
+ return h;}
+function renderList(){var box=document.getElementById("list");if(!box)return;box.textContent="";
+ var rs=getRecs().sort(function(a,b){return (b.date||"").localeCompare(a.date||"");});
+ if(!rs.length){var p=document.createElement("p");p.className="sub";p.textContent="まだ記録はありません。";box.appendChild(p);return;}
+ rs.forEach(function(r){var det=document.createElement("details"),s=document.createElement("summary");s.textContent=(r.date||"日付不明")+(r.theme?" / "+r.theme:"")+(r.count?" / "+r.count+"人":"")+(r.legacy?"(旧形式)":"");det.appendChild(s);
+  var b=document.createElement("p");b.className="rec";b.textContent=recText(r);det.appendChild(b);
+  if(!r.legacy){var x=document.createElement("button");x.type="button";x.textContent="削除";x.onclick=function(){if(x.dataset.sure){var a=[];try{a=JSON.parse(ls(RK)||"[]");}catch(e){}ls(RK,JSON.stringify(a.filter(function(q){return q.createdAt!==r.createdAt;})));renderList();}else{x.dataset.sure=1;x.textContent="もう一度押すと削除";setTimeout(function(){x.dataset.sure="";x.textContent="削除";},4000);}};det.appendChild(x);}
+  box.appendChild(det);});}
+function bindRecords(){
+ var memo=document.getElementById("memo"),st=document.getElementById("st");memo.value=ls("ulfa-fac-memo")||"";memo.addEventListener("input",function(){ls("ulfa-fac-memo",memo.value);});
+ document.getElementById("save").onclick=function(){var r={date:document.getElementById("rd").value,theme:document.getElementById("rt").value,count:document.getElementById("rc").value,memo:memo.value,createdAt:Date.now()},any=!!(r.count||r.memo);
+  FIELDS.forEach(function(f){r[f[0]]=document.getElementById("r_"+f[0]).value;if(r[f[0]].trim())any=true;});
+  if(!any){st.textContent="記録する内容を入力してください。";return;}
+  var a=[];try{a=JSON.parse(ls(RK)||"[]");}catch(e){}a.push(r);ls(RK,JSON.stringify(a));
+  FIELDS.forEach(function(f){document.getElementById("r_"+f[0]).value="";});document.getElementById("rc").value="";st.textContent="記録しました。当日メモは残してあります。";renderList();};
+ document.getElementById("dlall").onclick=function(){var rs=getRecs().sort(function(a,b){return (a.date||"").localeCompare(b.date||"");});
+  if(!rs.length){st.textContent="ダウンロードできる記録がありません。";return;}
+  if(!DL){st.textContent="この環境ではダウンロードできません。";return;}
+  DL.save({filename:"ULFA_Calibration_実施記録.txt",data:new Blob(["\ufeffULFA Calibration 実施記録\n\n"+rs.map(recText).join("\n\n------------------------------\n\n")],{type:"text/plain;charset=utf-8"})}).then(function(){st.textContent="保存しました。";}).catch(function(e){st.textContent=(e&&e.code==="declined")?"保存を取りやめました。":"保存できませんでした。";});};
+ renderList();}
+function bindFlow(){
+ function fmt(s){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r;}
+ Array.prototype.forEach.call(app.querySelectorAll("button[data-i]"),function(b){b.onclick=function(){var i=+b.dataset.i,left=STEPS[i].m*60,out=document.getElementById("tm"+i);
+  if(tm)clearInterval(tm);Array.prototype.forEach.call(app.querySelectorAll(".timer"),function(e){e.textContent="";});out.textContent=fmt(left);
+  tm=setInterval(function(){left--;if(left<=0){clearInterval(tm);out.textContent="時間です";}else out.textContent=fmt(left);},1000);};});}
+function route(){
+ var k=(location.hash||"").slice(1),ok=PAGES.some(function(p){return p[0]===k;});if(!ok)k="top";
+ if(tm){clearInterval(tm);tm=null;}
+ var map={top:pTop,flow:pFlow,guide:pGuide,cards:pCards,records:pRecords};
+ app.innerHTML=tabs(k)+map[k]()+(k==="top"?"":'<p style="text-align:right"><a href="#top">↑ トップへ</a></p>');
+ bindPicker();
+ if(k==="flow")bindFlow();
+ if(k==="records")bindRecords();
+ if(k==="cards")bindCards();
+ window.scrollTo(0,0);}
+window.addEventListener("hashchange",route);route();
 </script>
 </body>
 </html>
