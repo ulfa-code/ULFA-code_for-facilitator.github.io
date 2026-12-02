@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ULFA Calibration ファシリテーター用(試作)</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f9;--card:#fff;--ink:#1d2733;--sub:#5b6773;--line:#d9dee4;--accent:#1f4e79;--soft:#e6eef5;--warn:#fff4e5;--warnink:#8a4b00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171d;--card:#1b222b;--ink:#e8edf2;--sub:#a3afbb;--line:#2e3945;--accent:#8ab8e6;--soft:#233446;--warn:#3a2c15;--warnink:#f2c98a}}
+:root[data-theme="dark"]{--bg:#12171d;--card:#1b222b;--ink:#e8edf2;--sub:#a3afbb;--line:#2e3945;--accent:#8ab8e6;--soft:#233446;--warn:#3a2c15;--warnink:#f2c98a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.75;font-size:16px}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.25rem;margin:8px 0}
+h2{font-size:1rem;margin:0 0 6px;color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.note{background:var(--warn);color:var(--warnink);border-radius:10px;padding:10px 14px;font-size:.88rem}
+.sub{color:var(--sub);font-size:.9rem}
+strong{font-weight:800}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:10px 14px}
+summary{cursor:pointer;font-weight:700}
+summary .t{color:var(--accent);font-weight:800;margin-right:6px}
+ul{margin:4px 0 8px;padding-left:1.2em}
+.say{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0}
+button{font:inherit;border:1px solid var(--accent);background:var(--soft);color:var(--accent);border-radius:10px;padding:8px 12px;margin-top:4px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;margin-left:8px}
+textarea{width:100%;min-height:110px;font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card);color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}
+td:first-child{white-space:nowrap;color:var(--accent);font-weight:700;padding-right:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>ファシリテーター用ガイド</h1>
+<p class="sub">ULFA Calibration の進め方(試作)。参加者のスマホには出しません。</p>
+<div class="note">試作の設計です。想定は<strong>4〜6人・約80分</strong>(仮)。1回やってみて、詰まったところを下のメモに残し、直していきます。</div>
+
+<div class="card"><h2>準備するもの</h2>
+<ul><li>各自のスマホ(役のQRを読む)</li><li>役カード・通訳カード</li><li>付箋とペン(言動メモ用)</li><li>タイマーと時計</li></ul></div>
+
+<h2 style="margin-top:16px">進行の9段階</h2>
+<div id="steps"></div>
+
+<div class="card"><h2>困ったときの声かけ</h2>
+<table>
+<tr><td>沈黙が続く</td><td>「今、この人は何を感じているでしょう?」と、役の設定に戻す。</td></tr>
+<tr><td>話が長い</td><td>タイマーで区切る。「ありがとうございます。次の方へ」。</td></tr>
+<tr><td>役が崩れた</td><td>静かに聞く。「それは役の考えですか、あなたの考えですか」。</td></tr>
+<tr><td>対立が強い</td><td>一度止める。「今、お二人は何を守ろうとしていますか」。</td></tr>
+<tr><td>降りたい人</td><td>「いつでも降りて大丈夫です。降りたら、今の気持ちを一言どうぞ」。</td></tr>
+</table></div>
+
+<div class="card"><h2>言動メモのルール</h2>
+<p>話し合い中、他の人の言動を、付箋に<strong>事実だけ</strong>書きます。解釈は書きません。</p>
+<table><tr><td>書く</td><td>「提案を3回出した」「黙った」</td></tr><tr><td>書かない</td><td>「聞く気がない」「勝手だ」</td></tr></table>
+<p class="sub">通訳カードをめくるとき、この付箋を出して、受け取られ方と本当の意図を翻訳します。</p></div>
+
+<div class="card"><h2>試作のメモ(この端末に保存)</h2>
+<p class="sub">詰まったところ、時間が足りなかった段階、参加者の反応を書いておきます。</p>
+<textarea id="memo" placeholder="例:④で役の設定を読み上げるだけになった"></textarea></div>
+</main>
+<script>
+var STEPS=[
+{t:"導入",m:5,d:["勝ち負けなし。目的は「ものさしの違い」を知ること","台本なし。設定を読んで、自分の言葉で話す","役は架空の人物(仮説)。いつでも役を降りてよい"],s:"今日は、勝ち負けのないゲームです。目的は、同じ出来事でも、人によって「ものさし」が違うことを体験することです。役の人物は、仮説として作った架空の人です。台本はありません。設定を読んで、自分の言葉で話してください。つらくなったら、いつでも役を降りて構いません。"},
+{t:"役を読む・自己紹介",m:10,d:["QRで各自の役のページを読む","1人1分。「私は〇〇です。△△を大事にしています」の2文だけ","本音は、役を降りるまで開かない"]},
+{t:"場面を知る",m:5,d:["お題を読み上げる。状況・決めること・条件の3点セット"],s:"秋祭りまで、あと2か月です。今年は、準備を手伝う人が3人減ります。今日決めることは、今年の屋台の準備を、今まで通りにするか、一部を変えるかです。時間は15分。全員が一度は発言してください。"},
+{t:"ラウンド1:心配",m:10,d:["順番に、1人1分。「この場面で、一番心配なこと」","反応・反論はしない"],tip:"設定の読み上げになったら:「その心配は、あなたの役のどんな経験から来ていますか」"},
+{t:"ラウンド2:質問",m:10,d:["他の人の話に、質問を1つだけ","提案・意見は禁止"],tip:"詰問になったら、「教えてください」の形に言い換える"},
+{t:"ラウンド3:話し合い",m:15,d:["自由に、どうするかを話す","全員、言動メモ(事実だけ)を付箋に書く","「困ったときの問い」は1人1回まで"],tip:"沈黙・長話・役崩れ・対立は、下の声かけを使う"},
+{t:"役を降りる",m:10,d:["各自「役を降りる」を押し、本音と誤解を黙読","ペアで振り返りの問いを話す(言いやすかったこと・言いづらかったこと/意外だった気持ち/実際の自分との距離)"]},
+{t:"通訳カードをめくる",m:10,d:["言動メモを出す","受け取られ方 → めくって、本当は → 問い"],tip:"裏の言葉は仮説。本人が先に語り、カードは後に使う"},
+{t:"小さな一歩",m:5,d:["次の一手を1つだけ決める","誰が、いつ、何を"]}
+];
+var box=document.getElementById("steps"),h="",tm=null;
+STEPS.forEach(function(x,i){
+ h+='<details><summary><span class="t">'+(i+1)+'</span>'+x.t+' <span class="sub">'+x.m+'分</span></summary><ul>';
+ x.d.forEach(function(d){h+='<li>'+d+'</li>';});
+ h+='</ul>';
+ if(x.s)h+='<div class="say"><span class="sub">読み上げ</span><br>'+x.s+'</div>';
+ if(x.tip)h+='<p class="sub"><strong>ヒント</strong> '+x.tip+'</p>';
+ h+='<button data-i="'+i+'">タイマー開始</button><span class="timer" id="tm'+i+'"></span></details>';
+});
+box.innerHTML=h;
+function fmt(s){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r;}
+Array.prototype.forEach.call(box.querySelectorAll("button"),function(b){b.onclick=function(){
+ var i=+b.dataset.i,left=STEPS[i].m*60,out=document.getElementById("tm"+i);
+ if(tm)clearInterval(tm);
+ Array.prototype.forEach.call(box.querySelectorAll(".timer"),function(e){e.textContent="";});
+ out.textContent=fmt(left);
+ tm=setInterval(function(){left--;if(left<=0){clearInterval(tm);out.textContent="時間です";}else out.textContent=fmt(left);},1000);
+};});
+var memo=document.getElementById("memo");
+try{memo.value=localStorage.getItem("ulfa-fac-memo")||"";}catch(e){}
+memo.addEventListener("input",function(){try{localStorage.setItem("ulfa-fac-memo",memo.value);}catch(e){}});
+</script>
+</body>
+</html>
