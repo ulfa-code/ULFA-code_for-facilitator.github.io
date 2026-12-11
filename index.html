@@ -52,8 +52,7 @@ var PAGES=[["top","トップ","ゲームの概要・開発状況・予定"],["fl
 var SITE={
  overview:["勝ち負けのない、ワークショップ型のゲームです。","参加者は架空の人物の「役」を演じ、同じ出来事でも人によって「ものさし」が違うことを体験します。","役を降りて本音を振り返り、通訳カードで、見えた言動を本人の意図に翻訳します。最後に、小さな一歩を1つ決めます。"],
  purpose:["仮説(進行案・役の設定・通訳カード)を、実際に試して確かめる","詰まる場面と、時間が足りない段階を見つける","現場の声で、役やカードを都度直す"],
- status:[["進行案","試作中","フル版(約75分)と短縮版(約50分)"],["役カード","試作中","8役のうち2役の設定、イメージ画像、QRページ"],["通訳カード","試作中","2役×2例の計4例"],["お題","試作中","秋祭り1件。ほかは検討中"],["実施","未実施","日程未定"]],
- events:[["12/2","共有用PDFを作成"],["12/3","プレゼン研修"],["12/11","プレゼン資料の提出"],["12/19","最終審査会"],["未定","初回の試作テスト(実施日・人数は未定)"]],
+ status:[["進行案","試作中","フル版(約75分)と短縮版(約50分)"],["役カード","試作中","8役のうち2役の設定、イメージ画像、QRページ"],["通訳カード","試作中","2役×2例の計4例"],["お題","試作中","秋祭り1件。ほかは検討中"]],
  open:["本音を開くタイミング(全員同時か、本人が選ぶか)","対話データの運用方法","実在の問題を反映するか、フィクションか","お題の追加(商店街・空き家・地域交通・観光誘致など)","途中で役を降りたあとのルール(降りた人の扱い・本音の表示・推測への影響)"]
 };
 var COMMON_REVIEW=["演じていて、言いやすかったことと言いづらかったことは?","意外だった気持ちは?","実際の自分は、この人とどこが近く、どこが遠い?"];
@@ -126,7 +125,7 @@ function pTop(){
  '<div class="menu-grid">'+PAGES.slice(1).map(function(p){return '<a class="menu-card" href="#'+p[0]+'"><strong>'+p[1]+'</strong><span>'+p[2]+'</span></a>';}).join("")+'</div>'+
  '<div class="card"><h2>ゲームの概要</h2>'+ul(SITE.overview)+'</div><div class="card"><h2>試作の目的</h2>'+ul(SITE.purpose)+'</div>'+
  '<div class="card"><h2>現在の開発状況</h2>'+table(SITE.status.map(function(r){return [r[0],'<span class="tag">'+r[1]+'</span> '+r[2]];}))+'</div>'+
- '<div class="card"><h2>直近の予定</h2>'+table(SITE.events)+'<p class="sub">12/3〜12/19は、ビジネスコンテストの予定です。</p></div>'+
+ 
  '<div class="card"><h2>これから決めること</h2>'+ul(SITE.open)+'</div>';}
 function pFlow(){
  var t=theme(),v=ver(),S=v.steps,total=S.reduce(function(a,x){return a+x.m;},0);
@@ -180,7 +179,7 @@ function bindRecords(){
   FIELDS.forEach(function(f){document.getElementById("r_"+f[0]).value="";});document.getElementById("rc").value="";st.textContent="記録しました。当日メモは残してあります。";renderList();};
  document.getElementById("dlall").onclick=function(){var rs=getRecs().sort(function(a,b){return (a.date||"").localeCompare(b.date||"");});
   if(!rs.length){st.textContent="ダウンロードできる記録がありません。";return;}
-  if(!DL){st.textContent="この環境ではダウンロードできません。";return;}
+  var txt="\ufeffULFA Calibration 実施記録\n\n"+rs.map(recText).join("\n\n------------------------------\n\n");if(!DL){try{var u=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"})),an=document.createElement("a");an.href=u;an.download="ULFA_Calibration_実施記録.txt";document.body.appendChild(an);an.click();an.remove();st.textContent="保存しました。";}catch(e){st.textContent="この環境ではダウンロードできません。";}return;}
   DL.save({filename:"ULFA_Calibration_実施記録.txt",data:new Blob(["\ufeffULFA Calibration 実施記録\n\n"+rs.map(recText).join("\n\n------------------------------\n\n")],{type:"text/plain;charset=utf-8"})}).then(function(){st.textContent="保存しました。";}).catch(function(e){st.textContent=(e&&e.code==="declined")?"保存を取りやめました。":"保存できませんでした。";});};
  renderList();}
 function bindFlow(){
